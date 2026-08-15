@@ -1,0 +1,70 @@
+fauzi timer
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FocusFlow — Pomodoro Timer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header>
+        <a class="brand" href="#">focus<span>flow</span></a>
+        <p id="today"></p>
+      </header>
+
+      <section class="timer-card" aria-live="polite">
+        <div class="mode-tabs" role="tablist" aria-label="Mode timer">
+          <button class="mode active" data-mode="focus" role="tab">Fokus</button>
+          <button class="mode" data-mode="short" role="tab">Istirahat</button>
+          <button class="mode" data-mode="long" role="tab">Istirahat Panjang</button>
+        </div>
+
+        <div class="timer-wrap">
+          <svg class="progress-ring" viewBox="0 0 320 320" aria-hidden="true">
+            <circle class="ring-track" cx="160" cy="160" r="142" />
+            <circle id="progress" class="ring-progress" cx="160" cy="160" r="142" />
+          </svg>
+          <div class="time-content">
+            <p id="mode-label">Waktunya fokus</p>
+            <output id="time">25:00</output>
+            <p class="cycle">Sesi <strong id="session-count">1</strong> dari 4</p>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="icon-button" id="reset" title="Atur ulang" aria-label="Atur ulang">↺</button>
+          <button class="primary-button" id="start">Mulai <span>→</span></button>
+          <button class="icon-button" id="settings" title="Pengaturan" aria-label="Pengaturan">⚙</button>
+        </div>
+      </section>
+
+      <section class="dashboard" aria-label="Ringkasan hari ini">
+        <div class="stat">
+          <span class="stat-icon">◒</span>
+          <div><span class="stat-label">Fokus hari ini</span><strong id="focus-total">0 menit</strong></div>
+        </div>
+        <div class="stat">
+          <span class="stat-icon">✓</span>
+          <div><span class="stat-label">Sesi selesai</span><strong id="completed">0 sesi</strong></div>
+        </div>
+      </section>
+
+      <p class="tip">Tip: fokus pada satu tugas, lalu ambil jeda tanpa rasa bersalah.</p>
+    </main>
+
+    <dialog id="settings-dialog">
+      <form method="dialog">
+        <div class="dialog-head"><h2>Pengaturan durasi</h2><button class="close" value="cancel" aria-label="Tutup">×</button></div>
+        <label>Fokus <input id="focus-input" type="number" min="1" max="120" value="25" /> <span>menit</span></label>
+        <label>Istirahat <input id="short-input" type="number" min="1" max="60" value="5" /> <span>menit</span></label>
+        <label>Istirahat panjang <input id="long-input" type="number" min="1" max="90" value="15" /> <span>menit</span></label>
+        <button id="save-settings" class="primary-button" value="default">Simpan</button>
+      </form>
+    </dialog>
+    <script src="script.js"></script>
+  </body>
+</html>
